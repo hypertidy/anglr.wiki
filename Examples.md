@@ -20,7 +20,7 @@ rgl::bg3d("#111111")
 
 ## Hawaii
 
-
+https://twitter.com/mdsumner/status/1251807688398233600
 
 ```R
 cc <- ceramic::cc_location(cbind(-155.45, 19.61),
