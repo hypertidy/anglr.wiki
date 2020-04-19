@@ -58,3 +58,46 @@ rgl::aspect3d("iso")
 rgl::bg3d("#111111")
 
 ```
+
+## Tasmania
+
+This examples a bit more involved, with a wire3d mesh DEM and then polygons with the image texture hovering over the mesh - the polygons have a white outline. 
+
+```R
+
+library(sf)
+library(ceramic)
+library(anglr) ## remotes::install_github("hypertidy/anglr")
+mp <- ozmaps::abs_lga
+mp <- mp[st_coordinates(st_centroid(mp))[,2] < -39, ]
+plot(mp)
+cc <- ceramic::cc_location(raster::extent(mp), zoom  = 8)
+#raster::plotRGB(cc)
+el <- ceramic::cc_elevation(cc, zoom = 5)
+library(anglr)
+mesh <- as.mesh3d(el)
+library(rgl)
+mesh$material$color <- "grey"
+wire3d(mesh, specular = "black", axes = FALSE)
+im <- silicate::TRI0(mp)
+clear3d(type= "bboxdeco")
+# clear3d(type= "lights")
+# light3d(0, 75)
+rgl::aspect3d(1, 1, .08)
+
+rgl::bg3d("#111111")
+sc <- reproj::reproj(DEL0(mp), 
+                     raster::projection(cc))
+ln <- reproj::reproj(SC0(mp), 
+                     raster::projection(cc))
+ln$vertex$z_ <- 1700
+sc$vertex$z_ <- 1700
+sc$object$color_ <- sample(viridis::viridis(nrow(sc$object)))
+scmesh <- as.mesh3d(sc, image_texture = cc)
+scmesh$material$color <- "white"
+plot3d(scmesh, add = TRUE, alpha = 0.95)
+plot3d(ln, add = TRUE, color= "white", size = 2)
+
+
+
+```
