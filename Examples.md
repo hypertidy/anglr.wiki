@@ -101,3 +101,27 @@ plot3d(ln, add = TRUE, color= "white", size = 2)
 
 
 ```
+
+## Heard Island
+
+https://twitter.com/mdsumner/status/1251847551818412032/photo/1
+
+```R
+pt <- cbind(73 + 31/60, -(53 + 6/60))
+
+#pt <- cbind(78 + 15/60, -(68 + 33/60))
+cc <- ceramic::cc_location(pt,
+                           buffer = c(45000, 45000))
+
+el <- ceramic::cc_elevation(cc)
+library(anglr)
+mesh <- as.mesh3d(el, image_texture = cc)
+raster::plotRGB(cc)
+plot3d(mesh, specular = "black")
+clear3d(type= "lights")
+clear3d(type= "bboxdeco")
+light3d(45, 75)
+
+rgl::aspect3d("iso")
+rgl::bg3d("#111111")
+```
