@@ -20,17 +20,16 @@ rgl::bg3d("#111111")
 
 ## Hawaii
 
+
+
 ```R
-
-
-
 cc <- ceramic::cc_location(cbind(-155.45, 19.61),
                            buffer = c(85000, 85000), zoom = 11)
 #raster::plotRGB(cc)
 el <- ceramic::cc_elevation(cc, zoom = 10)
 library(anglr)
 mesh <- as.mesh3d(el, image_texture = cc)
-
+library(rgl)
 plot3d(mesh, specular = "black", axes = FALSE, b)
 clear3d(type= "lights")
 clear3d(type= "bboxdeco")
