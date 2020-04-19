@@ -1,3 +1,3 @@
 Welcome to the anglr wiki!
 
-[Examples]
+[Examples](https://github.com/hypertidy/anglr/wiki/Examples)
