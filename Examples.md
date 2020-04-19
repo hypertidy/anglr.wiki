@@ -38,4 +38,23 @@ rgl::aspect3d(1, 1, .1)
 rgl::bg3d("#111111")
 
 ```
+## Precipitous Bluff
 
+https://twitter.com/mdsumner/status/1251810265848442880/photo/1
+
+```R
+cc <- ceramic::cc_location(cbind(146.57, -43.48),
+                           buffer = c(8000, 11000), zoom = 14)
+raster::plotRGB(cc)
+el <- ceramic::cc_elevation(cc, zoom = 13)
+library(anglr)
+mesh <- as.mesh3d(el, image_texture = cc)
+library(rgl)
+plot3d(mesh, specular = "black", axes = FALSE)
+clear3d(type= "lights")
+clear3d(type= "bboxdeco")
+light3d(45, 75)
+rgl::aspect3d("iso")
+rgl::bg3d("#111111")
+
+```
