@@ -1,4 +1,4 @@
-These examples aren't anything to do with anglr, they're just interesting. 
+These examples aren't anything to do with anglr, they're just interesting, or silly. 
 
 
 ## Human face with texture image
