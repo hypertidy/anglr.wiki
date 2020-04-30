@@ -131,7 +131,9 @@ rgl::bg3d("#111111")
 This now with adaptive-density triangulation thanks to terrainmeshr/hmm
 
 
-https://twitter.com/mdsumner/status/1195281139096621056/photo/1
+https://twitter.com/mdsumner/status/1255702228171546624/photo/1
+
+Original quadmesh version: https://twitter.com/mdsumner/status/1195281139096621056/photo/1
 
 
 ```R
