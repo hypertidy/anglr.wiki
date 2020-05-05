@@ -1,3 +1,34 @@
+# Walls
+
+https://twitter.com/mdsumner/status/1257742410190225408/photo/1
+
+```R
+library(anglr)
+library(ozmaps)
+lga <- ozmap_data("abs_lga") 
+x <- dplyr::filter(lga, sf::st_coordinates(sf::st_centroid(lga))[,2] < -40)
+#x <- sf::read_sf(system.file("gpkg/nc.gpkg", package = "sf", mustWork = TRUE))
+## get the boundaries as segments
+s <- SC0(sf::st_union(x))
+segs <- as.matrix(do.call(rbind, lapply(s$object$topology_, 
+                      function(x) x[c(".vx0", ".vx1")])))
+tri <- TRI0(x)
+mesh <- as.mesh3d(tri)
+nv <- cbind(rbind(t(as.matrix(s$vertex)), 
+                  z = 0, h = 1), rbind(t(as.matrix(s$vertex)), 
+              z = -1, h = 1))
+n <- dim(mesh$vb)[2]
+quads <- cbind(segs+n, .vx2 = segs[,2] + n + nrow(segs), .vx3 = segs[,1] + n + nrow(segs))
+
+mesh$ib <- t(quads)
+mesh$vb <- cbind(mesh$vb, nv)
+rl_primitives <- c(unlist(lapply(tri$object$topology_, nrow)), nrow(quads))
+plot3d(mesh, color = rep(viridis::viridis(length(rl_primitives)), rl_primitives), 
+       alpha = 0.6); rgl::aspect3d(1, 1, .1)
+       
+```
+
+
 # Uluru
 
 https://twitter.com/mdsumner/status/1251800819495694337/photo/1
