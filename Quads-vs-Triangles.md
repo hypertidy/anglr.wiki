@@ -1,3 +1,13 @@
+Two-minute explanation of https://twitter.com/mdsumner/status/1264039295947431936/photo/1
+
+Referring to the pic at twitter above: 
+
+> (the coloured primitives are triangles, anchored to pixel centre at each x,y the wire traverses each pixel boundary - a quad)
+
+> The matrix values "are at" the triangle corners (the quad corners use a defensible and simple trick)
+
+Here looking in 2D: 
+
 ``` r
   ## mesh3d way (with a quad interpretation)
   z <- matrix(c(1:6, 6:1), 4)
