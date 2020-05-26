@@ -186,3 +186,21 @@ qm$vb[1:3, ] <- t(reproj::reproj(t(qm$vb[1:3, ]), "+proj=geocent", source = crsm
 plot3d(qm, specular = "darkgrey"); bg3d("black")
 
 ```
+
+
+## Mars
+
+https://twitter.com/mdsumner/status/1265263093052932096/photo/1
+
+```R
+dangerurl <- "/vsicurl/https://planetarymaps.usgs.gov/mosaic/Mars/HRSC_MOLA_Blend/Mars_HRSC_MOLA_BlendDEM_Global_200mp_v2.tif"
+
+library(lazyraster)
+library(anglr)
+lr <- lazyraster(dangerurl)
+ar <- as_raster(lr, c(1024, 512) * 2)
+d <- as.mesh3d(ar)
+ 
+d$vb[1:3, ] <- t(anglr:::.ll_to_globe(t(d$vb[1:3, ]), exag = 20))
+plot3d(d, col = "white")
+```
