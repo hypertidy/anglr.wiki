@@ -250,3 +250,67 @@ plot3d(tri2, add =TRUE, color = tricolors2)
 plot3d(tri3, add =TRUE, color = tricolors3)
 
 ```
+
+
+## Stacked walls plot
+
+https://twitter.com/mdsumner/status/1273985235814764544/photo/1
+
+
+```R
+# load libraries
+library(rgeos)
+library(UScensus2000tract)
+library(dplyr)
+library(RColorBrewer)
+
+# load data
+data("oregon.tract")
+
+
+library(anglr)
+
+## triangles from the polygons
+tri <- TRI0(oregon.tract)
+
+## base layer
+bounds <- PATH0(oregon.tract)
+mesh <- as.mesh3d(tri)
+
+## population
+cols <- RColorBrewer::brewer.pal(11, "RdBu")
+scale2 <- ggplot2::scale_fill_distiller(palette = "RdBu", limits = c(range(oregon.tract$pop2000)))
+
+## not exact, and bit awkward but it's something
+idx <- unlist(lapply(tri2$object$topology_, nrow))
+tricolors2 <- rep(scale2$map(oregon.tract$pop2000), idx)
+tricolors3 <- rep(scale2$map(oregon.tract$pop2000 - oregon.tract$white), idx)
+flip <- 
+function(x) {
+  xx <- x - min(x)
+  max(xx) - xx
+}
+
+
+scale2 <- ggplot2::scale_fill_distiller(palette = "RdBu", limits = c(range(oregon.tract$pop2000)))
+
+tri2 <- tri3 <- tri
+
+tri2$vertex <- 
+  tri2$vertex %>% dplyr::mutate(x0 = x_, y0 = y_) %>% 
+  transmute(x_ =  min(x0), y_= scales::rescale(x0, to = range(y_)), z_ = scales::rescale(y0))
+
+tri3$vertex <- 
+  tri3$vertex %>% dplyr::mutate(x0 = x_, y0 = y_) %>% 
+  transmute(x_ =  x_, y_= max(y_), z_ = scales::rescale(y0)) 
+
+plot3d(mesh, col = "white")
+plot3d(bounds, add = TRUE, color = "black")
+
+plot3d(tri2, add =TRUE, color = tricolors2)
+
+plot3d(tri3, add =TRUE, color = tricolors3)
+
+rgl::aspect3d(1, 1, .5)
+
+```
