@@ -204,3 +204,49 @@ d <- as.mesh3d(ar)
 d$vb[1:3, ] <- t(anglr:::.ll_to_globe(t(d$vb[1:3, ]), exag = 20))
 plot3d(d, col = "white")
 ```
+
+## Stacked plot
+
+Adapted from  https://urbandemographics.blogspot.com/2016/04/creating-tilted-and-stacked-maps-in-r.html
+
+See 
+
+```R
+# load libraries
+library(rgeos)
+library(UScensus2000tract)
+library(dplyr)
+library(RColorBrewer)
+
+# load data
+data("oregon.tract")
+
+
+library(anglr)
+
+## triangles from the polygons
+tri <- TRI0(oregon.tract)
+
+## base layer
+bounds <- PATH0(oregon.tract)
+mesh <- as.mesh3d(tri)
+
+## population
+cols <- RColorBrewer::brewer.pal(11, "RdBu")
+tri2 <- TRI0(copy_down(tri, 1.5))## elevate arbitrarily
+tri3 <- TRI0(copy_down(tri, 3))
+
+## not exact, and bit awkward but it's something
+tricolors3 <- rep(colourvalues::colour_values(tri$object$pop2000 - tri$object$white, palette = t(col2rgb(rev(cols)))), 
+                 unlist(lapply(tri2$object$topology_, nrow)))
+
+tricolors2 <- rep(colourvalues::colour_values(tri$object$white, palette = t(col2rgb(rev(cols)))), 
+                  unlist(lapply(tri2$object$topology_, nrow)))
+
+plot3d(mesh, col = "white")
+plot3d(bounds, add = TRUE, color = "black")
+
+plot3d(tri2, add =TRUE, color = tricolors2)
+plot3d(tri3, add =TRUE, color = tricolors3)
+
+```
