@@ -209,7 +209,7 @@ plot3d(d, col = "white")
 
 Adapted from  https://urbandemographics.blogspot.com/2016/04/creating-tilted-and-stacked-maps-in-r.html
 
-See 
+See https://twitter.com/mdsumner/status/1273947106525364232?s=20
 
 ```R
 # load libraries
