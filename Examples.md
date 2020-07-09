@@ -1,3 +1,40 @@
+# Bake polygons into a raster mesh
+
+- in real world coords
+- raster is a triangle mesh (but could be quads)
+- lines added by first densifying to the DEM resolution, then copy down the polygon boundaries
+
+![](https://user-images.githubusercontent.com/4107631/86985766-5ebf1f80-c1d5-11ea-9993-919820fe9b74.png)
+
+```R
+library(tigris)
+library(raster)
+nv <- counties(state = "Nevada", cb = TRUE)
+library(ceramic)
+elv <- cc_elevation(nv, max_tiles = 36)
+
+p <- sf::st_transform(sf::st_as_sf(nv), raster::projection(elv))
+l <- sf::st_segmentize(p, mean(res(elv)))
+p$id <- 1:nrow(p)
+img <- fasterize::fasterize(p, elv, "id")
+## where it's NA, make it blue
+blue <- cellStats(img, max) + 1
+img[is.na(img)] <- blue
+cols <- sample(viridis::viridis(nrow(p)))
+cols <- c(cols, "#083B73")
+cp <- col2rgb(cols)
+
+## create rgb raster
+rrggbb <- setValues(brick(img, img, img), t(cp[, values(img) ]))
+library(anglr)
+mesh <- as.mesh3d(elv, image_texture = rrggbb)
+mesh$material$color <- "#FFFFFFFF"
+plot3d(mesh); rgl::aspect3d(1, 1, .02)
+plot3d(copy_down(SC0(l), elv + 10), add = TRUE, col = "grey", lwd = 4)
+
+```
+
+
 # Walls
 
 https://twitter.com/mdsumner/status/1257742410190225408/photo/1
