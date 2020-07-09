@@ -242,6 +242,28 @@ d$vb[1:3, ] <- t(anglr:::.ll_to_globe(t(d$vb[1:3, ]), exag = 20))
 plot3d(d, col = "white")
 ```
 
+Bit more of a serious crack at this
+
+https://twitter.com/mdsumner/status/1281217016653733894/photo/1
+
+```R
+dangerurl <- "https://planetarymaps.usgs.gov/mosaic/Mars/HRSC_MOLA_Blend/Mars_HRSC_MOLA_BlendDEM_Global_200mp_v2.tif"
+library(lazyraster)
+## note prefix with GDAL's URL indirection
+mars <- lazyraster(file.path("/vsicurl", dangerurl))
+
+#plateau <- crop(mars, raster::extent(-148, -15, -47, 38))
+#plot(plateau, col = grey(seq(0, 1, length = 256)))
+
+library(anglr)
+r <- as_raster(mars, c(3600, 3600)) 
+mesh <- as.mesh3d(r, triangles = F)
+mesh$vb[1:3, ] <- t(quadmesh::llh2xyz(t(mesh$vb[1:3, ]), rad = 3389500, exag = 5))
+plot3d(mesh, col = "white", specular = "black")
+
+
+```
+
 ## Stacked plot
 
 Adapted from  https://urbandemographics.blogspot.com/2016/04/creating-tilted-and-stacked-maps-in-r.html
