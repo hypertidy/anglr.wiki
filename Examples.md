@@ -4,7 +4,7 @@
 - raster is a triangle mesh (but could be quads)
 - lines added by first densifying to the DEM resolution, then copy down the polygon boundaries
 
-![](https://user-images.githubusercontent.com/4107631/86985766-5ebf1f80-c1d5-11ea-9993-919820fe9b74.png)
+![](https://user-images.githubusercontent.com/4107631/86985957-cbd2b500-c1d5-11ea-974a-286dbf528ec5.png)
 
 ```R
 library(tigris)
@@ -21,7 +21,7 @@ img <- fasterize::fasterize(p, elv, "id")
 blue <- cellStats(img, max) + 1
 img[is.na(img)] <- blue
 cols <- sample(viridis::viridis(nrow(p)))
-cols <- c(cols, "#083B73")
+cols <- c(cols, "#FFC0CBFF")
 cp <- col2rgb(cols)
 
 ## create rgb raster
