@@ -65,6 +65,33 @@ plot3d(mesh, color = rep(viridis::viridis(length(rl_primitives)), rl_primitives)
        
 ```
 
+# South America on globe
+
+https://twitter.com/mdsumner/status/1283161616779866112/photo/1
+
+```R
+library(anglr)
+library(raster)
+library(ceramic)
+ex <- extent(-82, -37, -66, 12)
+#topo <- crop(gebco, ex)
+topo <- cc_location(ex, type = "elevation-tiles-prod", max_tiles = 64)
+img <- cc_location(topo,  base_url = "https://stamen-tiles-a.a.ssl.fastly.net/terrain/{zoom}/{x}/{y}.png", zoom = 5)
+mesh <- as.mesh3d(topo, image_texture = img)
+
+## convert to geocentric (might need to do this manually given reproj-CRAN status  yep  # mesh <- globe(mesh)
+mesh$vb[1:3, ] <- t(quadmesh::llh2xyz(reproj::reproj(t(mesh$vb[1:3, ]), source = projection(topo), target = 4326), 
+                                      exag = 10))
+plot3d(mesh)
+
+## zap on the country boundaries
+ne <- subset(rnaturalearth::ne_countries(), continent == "South America")
+pts <- silicate::sc_vertex(ne)
+rgl::points3d(quadmesh::llh2xyz(cbind(pts$x_, pts$y_, 200)), color = "hotpink", size = 5)
+rgl::bg3d("black")
+```
+
+
 
 # Uluru
 
