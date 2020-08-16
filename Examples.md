@@ -1,3 +1,54 @@
+# Goode Homolosine Interrupted
+
+
+https://twitter.com/mdsumner/status/1294818713300942848?s=20
+
+
+```R
+
+
+
+to_polygon <- function(x, y) {
+  list(cbind(x, y)[c(seq_along(x), 1), ])
+}
+cut <- sf::st_sfc(sf::st_multipolygon(list(
+  to_polygon(rep(c(80.01, 79.99), each = 91),   c(-90:0, 0:-90)), # third cut bottom
+  to_polygon(rep(c(-19.99, -20.01), each = 91),   c(-90:0, 0:-90)), # second cut bottom)  
+  to_polygon(rep(c(-99.99, -100.01), each = 91),   c(-90:0, 0:-90)), # first cut bottom)
+  to_polygon(rep(c(-40.01, -39.99), each = 91), c(90:0, 0:90) )
+  )
+), crs = 4326)
+
+data("wrld_simpl", package = "maptools")
+## we have to buffer, else topology problems (other sources are not perfect either)
+world_sf <- sf::st_buffer(sf::st_as_sf(wrld_simpl), 0)
+library(sf)
+#plot(x <- st_difference(world_sf$geometry,cut))
+#plot(st_transform(x, "+proj=igh"))     
+
+gr <- graticule::graticule(seq(-180, 180, by = 10), seq(-90, 90, by = 10), nverts = 120, tiles = TRUE)
+grc <- st_difference(st_as_sf(gr), cut)
+#plot(st_transform(grc, "+proj=igh"))
+
+## avoid sf preventing overplot
+plot(st_geometry(st_transform(grc, "+proj=igh")), col = rgb(0.95, 0.95, 0.95, 0.5), border = "transparent")
+plot(st_cast(st_transform(grc, "+proj=igh"), "LINESTRING"), add = TRUE, col = rgb(0.65, 0.65, 0.65))
+plot(st_transform(x, "+proj=igh"), add = TRUE, col = "transparent", border = "black")
+
+
+
+## now mesh and plot in rgl
+library(anglr)
+im <- ceramic::cc_location(cbind(0, 0), buffer = 6378137 * pi)
+mesh <- anglr::as.mesh3d(st_transform(x, "+proj=igh"), image_texture = im)
+#mesh_plot(mesh)
+plot3d(mesh)
+plot3d(st_transform(grc, "+proj=igh"), add = TRUE, color = "darkgrey")
+rgl::clear3d("bboxdeco")
+rgl::play3d(rgl::spin3d())
+```
+
+
 # Bake polygons into a raster mesh
 
 - in real world coords
