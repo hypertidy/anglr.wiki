@@ -23,7 +23,7 @@ data("wrld_simpl", package = "maptools")
 ## we have to buffer, else topology problems (other sources are not perfect either)
 world_sf <- sf::st_buffer(sf::st_as_sf(wrld_simpl), 0)
 library(sf)
-#plot(x <- st_difference(world_sf$geometry,cut))
+x <- st_difference(world_sf$geometry,cut)
 #plot(st_transform(x, "+proj=igh"))     
 
 gr <- graticule::graticule(seq(-180, 180, by = 10), seq(-90, 90, by = 10), nverts = 120, tiles = TRUE)
