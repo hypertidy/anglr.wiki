@@ -4,3 +4,6 @@ Welcome to the anglr wiki!
 
 [Examples rgl general](https://github.com/hypertidy/anglr/wiki/Examples---rgl-general)
 
+[Mars](https://github.com/hypertidy/anglr/wiki/Mars)
+
+[Quads vs Triangles](https://github.com/hypertidy/anglr/wiki/Quads-vs-Triangles)
