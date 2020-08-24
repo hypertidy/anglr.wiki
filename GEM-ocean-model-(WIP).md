@@ -22,7 +22,7 @@ image(sal$x, sal$y, sal$x1[[1]][,,12,1], main = format(sal$t[1], "%Y %b %d"), co
 
 ```
 
-
+![GEM ocean model (4d salt, temperature properties) in Southern Ocean](https://user-images.githubusercontent.com/4107631/91023958-90cbfa00-e63a-11ea-8618-21d373cc9242.png)
 
 
 These data are stored across three binary files, each at the 16Gb limit for 2^31-1  doubles. Hence, the sal$x1 object is a list of 3 objects, each linked to files "sal_250", "sal_500", "sal_728" where the number refers to the final time slice in each array.   "_250" and "_500" have dimension  c(1080, 188, 36, 250), while "_728" has dimension  c(1080, 188, 36, 228).
