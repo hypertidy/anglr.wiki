@@ -7,3 +7,5 @@ Welcome to the anglr wiki!
 [Mars](https://github.com/hypertidy/anglr/wiki/Mars)
 
 [Quads vs Triangles](https://github.com/hypertidy/anglr/wiki/Quads-vs-Triangles)
+
+[Animations](https://github.com/hypertidy/anglr/wiki/Animations)
