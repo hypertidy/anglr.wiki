@@ -12,8 +12,13 @@ library(rgl)
 
 #https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/map/eng/volcmap01e.html
 img <- raster::brick("map_l.jpg")
-extent(img) <- extent(130.587, 130.7452, 31.53746, 31.64785)
+## this georeg is pretty sloppy, coordinates on the image margin are
+## tl, br
+#xy <- rbind(c(130 + 35/60 + 20/3600, 31 + 38/60 + 50/3600), 
+#c(130 + 44/60 + 40/3600, 31 + 32/60 + 20 /3600))
 
+extent(img) <- extent(130.587, 130.7452, 31.53746, 31.64785)
+projection(img) <- "+proj=longlat"0
 
 el <- cc_location(cbind(130.6667171,31.5833836), 7500, type = "elevation-tiles-prod", zoom = 12)
 mesh <- as.mesh3d(el, image_texture = img, triangles = F)
