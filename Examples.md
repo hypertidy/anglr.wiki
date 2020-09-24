@@ -1,3 +1,27 @@
+# Sakurajima
+
+apologies to @researchremora
+
+https://twitter.com/mdsumner/status/1309068366477496320?s=20
+
+```R
+library(ceramic)
+library(anglr)
+library(raster)
+library(rgl)
+
+#https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/map/eng/volcmap01e.html
+img <- raster::brick("map_l.jpg")
+extent(img) <- extent(130.587, 130.7452, 31.53746, 31.64785)
+
+
+el <- cc_location(cbind(130.6667171,31.5833836), 7500, type = "elevation-tiles-prod", zoom = 12)
+mesh <- as.mesh3d(el, image_texture = img, triangles = F)
+plot3d(mesh)
+aspect3d("iso")
+clear3d("bboxdeco")
+```
+
 # Goode Homolosine Interrupted
 
 
