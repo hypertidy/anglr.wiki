@@ -1,3 +1,44 @@
+# string2path
+
+
+https://twitter.com/mdsumner/status/1311627020825055233/photo/1
+
+
+```R
+
+
+
+library(string2path)
+library(ggplot2)
+
+# This TTF file is downloaded from https://ipafont.ipa.go.jp/.
+# For installed fonts, you can use systemfonts::system_fonts()
+# to lookup the path.
+d <- string2path("広島はこの時期に美しい", "C:/temp/ipam.ttf")
+
+d <- tibble::rowid_to_column(d)
+
+p <- silicate::PATH0_from_df(d %>% mutate(path_ = id))
+im <- ceramic::cc_location(cbind(132.4553, 34.3853), buffer = 30000)
+el <- ceramic::cc_elevation(im)
+plotRGB(im)
+extent(im) <- extent(1, 100, 20, 100)
+extent(el) <- extent(im)
+plot3d(as.mesh3d(el, triangles = FALSE, image_texture = im), specular = "black")
+rgl::clear3d("bboxdeco")
+plot3d(DEL0(p), add = TRUE, color = "mauve")
+
+
+
+
+
+d <- string2path("R", "C:/temp/ipam.ttf")
+
+
+
+```
+
+
 # SOmap isoband
 
 
