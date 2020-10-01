@@ -1,3 +1,42 @@
+# SOmap isoband
+
+
+https://twitter.com/mdsumner/status/1311615172746768384?s=20
+
+
+```R
+
+isoband_raster <- function(x, lo, hi, auto = FALSE) {
+  if (auto) {
+    breaks <- pretty(values(x))
+    lo <- head(breaks, -1)
+    hi <- tail(breaks, -1)
+  }
+  ## OMG: note the [[1]] to avoid the case of as.matrix(brick) which is not helpful ...
+  b <- isoband::isobands(xFromCol(x), yFromRow(x), as.matrix(x[[1]]), levels_low = lo, levels_hi = hi)
+  sf::st_sf(lo = lo, hi = hi, geometry  = sf::st_sfc(isoband::iso_to_sfg(b), crs = projection(x)))
+}
+library(SOmap)
+d <- aggregate(SOmap::Bathy, fact = 4)
+bks <- c(cellStats(d, "min"), c(-5000, -4000, -3000, -2500, -2000, -1500, -1000, -500, 0))
+
+```polys <- isoband_raster(d, head(bks, -1), tail(bks, -1))
+ramp2 <- grDevices::colorRampPalette(c("#54A3D1","#60B3EB","#78C8F0","#98D1F5","#B5DCFF","#BDE1F0","#CDEBFA","#D6EFFF","#EBFAFF","grey92","grey94","grey96", "white"))
+bluepal<-ramp2(nrow(polys))
+plot(polys[1], border = NA, col = bluepal)
+bluepal<- head(ramp2(nrow(polys) + 3), -3)
+plot(polys[1], border = NA, col = bluepal)
+
+library(anglr)
+mesh <- DEL0(polys, max_area = 1e10)
+mesh$object$color_ <- bluepal
+x <- as.mesh3d(mesh)
+x$vb[3, ] <- extract(SOmap::Bathy, t(x$vb[1:2, ]))
+plot3d(x)
+rgl::aspect3d(1, 1, .01)
+
+
+
 # Sakurajima
 
 apologies to @researchremora
