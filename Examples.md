@@ -1,3 +1,21 @@
+# NASA rain globe
+
+https://twitter.com/mdsumner/status/1312960193982996480/photo/1
+
+image from https://gpm.nasa.gov/data/imerg
+
+```R
+br <- raster::brick("imergert_1080p.now.png")
+library(raster)
+library(anglr)
+extent(br) <- extent(-180, 180, -90, 90)
+mesh <- as.mesh3d(br[[1]] * 0, image_texture = br, triangles = FALSE)
+mesh$vb[1:3, ] <- t(quadmesh::llh2xyz(t(rbind(mesh$vb[1:2, ], 0))))
+plot3d(mesh, specular = "black")
+rgl::bg3d("black")
+rgl::clear3d("bboxdeco")
+```
+
 # string2path
 
 
